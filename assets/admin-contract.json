@@ -1,0 +1,26 @@
+{
+  "prefix": "/admin",
+  "routes": [
+    {"methods": ["GET"], "path": "/login", "access": "public", "mode": "page"},
+    {"methods": ["POST"], "path": "/login", "access": "public"},
+    {"methods": ["POST"], "path": "/logout", "access": "authenticated"},
+    {"methods": ["GET"], "path": "/index", "access": "authenticated"},
+    {"methods": ["POST"], "path": "/clear", "access": "dashboard.clear"}
+  ],
+  "resource_routes": [
+    {"methods": ["GET"], "path": "/{resource}", "name": "列表", "value": "index"},
+    {"methods": ["GET"], "path": "/{resource}/create", "name": "添加页面", "value": "create", "mode": "page"},
+    {"methods": ["POST"], "path": "/{resource}", "name": "添加", "value": "store"},
+    {"methods": ["GET"], "path": "/{resource}/{id}/edit", "name": "修改页面", "value": "edit", "mode": "page"},
+    {"methods": ["PUT", "PATCH"], "path": "/{resource}/{id}", "name": "修改", "value": "update"},
+    {"methods": ["DELETE"], "path": "/{resource}/{id}", "name": "删除", "value": "destroy"},
+    {"methods": ["GET"], "path": "/{resource}/{id}", "name": "查看", "value": "show"}
+  ],
+  "menus": [
+    {"key": "dashboard", "parent": null, "name": "控制台", "path": "/index", "sort": 0, "actions": [{"name": "清理后台缓存", "value": "clear"}]},
+    {"key": "system", "parent": null, "name": "后台管理", "path": null, "sort": 9999, "actions": []},
+    {"key": "manager", "parent": "system", "name": "管理员管理", "path": "/manager", "sort": 30, "resource": true},
+    {"key": "role", "parent": "system", "name": "角色管理", "path": "/role", "sort": 20, "resource": true},
+    {"key": "menu", "parent": "system", "name": "菜单管理", "path": "/menu", "sort": 10, "resource": true}
+  ]
+}
